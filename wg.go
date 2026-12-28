@@ -1,3 +1,5 @@
+//go:build !wgconfonly && !android
+
 package wgephemeralpeer
 
 import (
@@ -8,10 +10,7 @@ import (
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 )
 
-var (
-	ErrDeviceDoesNotExist   = errors.New("device does not exist")
-	ErrInvalidNumberOfPeers = errors.New("invalid number of peers")
-)
+var ErrDeviceDoesNotExist = errors.New("device does not exist")
 
 func (ep *ephemeralPeer) getPublicKey(iface string) (*wgtypes.Key, error) {
 	client, err := wgctrl.New()
