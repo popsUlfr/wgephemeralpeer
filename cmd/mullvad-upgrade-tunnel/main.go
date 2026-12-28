@@ -51,8 +51,6 @@ func main() {
 	if err := wgephemeralpeer.Connect(*iface, options...); err != nil {
 		if err == context.DeadlineExceeded {
 			fmt.Fprintf(os.Stderr, "unable to connect to relay, ensure you are able to connect to %v over TCP\n", ap)
-		} else if err == wgephemeralpeer.ErrPeerAlreadyUpgraded {
-			fmt.Fprintf(os.Stderr, "unable to upgrade tunnel, %v\n", err)
 		} else {
 			fmt.Fprintf(os.Stderr, "unable to connect ephemeral peer, %v\n", err)
 		}
