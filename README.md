@@ -3,19 +3,19 @@
 This repository contains a library that can be used to negotiate ephemeral
 peers in the realm of Mullvad.
 
-Additionally, there is a small utility called `mullvad-upgrade-tunnel`,
+Additionally, there is a small utility called `wgephemeralpeer-upgrade-tunnel`,
 designed to be used in conjunction with `wg-quick` for establishing
 post-quantum-secure WireGuard tunnels.
 
 ## Installation instructions
 
-1. Download the appropriate release of `mullvad-upgrade-tunnel` tool from
+1. Download the appropriate release of `wgephemeralpeer-upgrade-tunnel` tool from
    `https://github.com/mullvad/wgephemeralpeer/releases`. Alternatively, to
    build from source, see the following section.
 2. Go to `https://mullvad.net/en/account/wireguard-config` and download a
    WireGuard configuration file.
 3. Open the configuration file and locate the `[Interface]` section. Add
-   `PostUp = mullvad-upgrade-tunnel -wg-interface %i` at the end of the
+   `PostUp = wgephemeralpeer-upgrade-tunnel -wg-interface %i` at the end of the
    section.
 
 Your configuration file should now look something like this:
@@ -26,7 +26,7 @@ Your configuration file should now look something like this:
 PrivateKey = <redacted>
 Address = 10.64.37.199/32,fc00:bbbb:bbbb:bb01::1:25c6/128
 DNS = 10.64.0.1
-PostUp = mullvad-upgrade-tunnel -wg-interface %i
+PostUp = wgephemeralpeer-upgrade-tunnel -wg-interface %i
 
 [Peer]
 PublicKey = 5JMPeO7gXIbR5CnUa/NPNK4L5GqUnreF0/Bozai4pl4=
@@ -43,19 +43,19 @@ configured for your tunnel.
 
 ### Build from source
 
-To build mullvad-upgrade-tunnel from source, run `make` in the repository. This requires git, go
+To build wgephemeralpeer-upgrade-tunnel from source, run `make` in the repository. This requires git, go
 and make. Note that the result may depend on the go-version you have installed. Alternatively, if
 git, make and podman are installed you can also use the release targets to build reproducibly, in a
 container.
 
 **Note for OpenWrt users:** For building directly on the device, make sure to build a version
-supported by the installed go version. mullvad-upgrade-tunnel v1.0.7 can be built on OpenWrt
+supported by the installed go version. wgephemeralpeer-upgrade-tunnel v1.0.7 can be built on OpenWrt
 25.12.6 if golang 1.26.12 is installed.
 
 ### macOS
 
 The WireGuard client available in the App Store unfortunately does not support
-`PostUp`. If you would like to use `mullvad-upgrade-tunnel`, you can instead
+`PostUp`. If you would like to use `wgephemeralpeer-upgrade-tunnel`, you can instead
 install WireGuard with [Homebrew](https://brew.sh/) and follow the
 configuration instructions provided from above.
 
@@ -69,14 +69,14 @@ For more information, you can refer to [this link](https://git.zx2c4.com/wiregua
 In Windows, the `%i` parameter is referred to as `%WIREGUARD_TUNNEL_NAME%`. Therefore,
 the command should be updated as follows:
 
-`PostUp = mullvad-upgrade-tunnel -wg-interface %WIREGUARD_TUNNEL_NAME%`
+`PostUp = wgephemeralpeer-upgrade-tunnel -wg-interface %WIREGUARD_TUNNEL_NAME%`
 
 ### SaveConfig
 
 `wg-quick` offers a `SaveConfig` option. If set to `true`, the configuration
 is saved from the current state of the interface upon shutdown. However,
 please note that this option cannot be used in conjunction with
-`mullvad-upgrade-tunnel`. When negotiating a PSK, you will use an ephemeral
+`wgephemeralpeer-upgrade-tunnel`. When negotiating a PSK, you will use an ephemeral
 peer that is only temporarily valid and accepted on the VPN relay. Thus, using
 `SaveConfig` will replace your regular configuration with the ephemeral peer,
 and subsequent attempts to establish a tunnel will fail.

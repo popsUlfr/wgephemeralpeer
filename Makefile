@@ -4,7 +4,7 @@ export SOURCE_DATE_EPOCH = ${shell git log ${VERSION} -1 --pretty=%ct}
 export SOURCE_DATE_ISO = ${shell TZ=UTC git log ${VERSION} -1 --date=iso-local --pretty=%cd}
 
 
-BIN        = mullvad-upgrade-tunnel
+BIN        = wgephemeralpeer-upgrade-tunnel
 GO_LDFLAGS = -buildid= -s -w -X main.VERSION=${VERSION} -X main.buildTimestamp=${SOURCE_DATE_EPOCH}
 
 USE_GHCR ?= no
