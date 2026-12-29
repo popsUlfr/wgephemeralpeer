@@ -1,37 +1,44 @@
 # wgephemeralpeer
 
 This repository contains a library that can be used to negotiate ephemeral
-peers in the realm of Mullvad.
+peers. It is a fork of
+[Mullvad's wgephemeralpeer](https://github.com/mullvad/wgephemeralpeer) intended
+for personal, self-hosted WireGuard deployments while remaining compatible with
+Mullvad's service.
 
 Additionally, there is a small utility called `wgephemeralpeer-upgrade-tunnel`,
 designed to be used in conjunction with `wg-quick` for establishing
-post-quantum-secure WireGuard tunnels.
+post-quantum-secure WireGuard tunnels. Its server counterpart is
+[wgephemeralpeer-server](https://github.com/popsUlfr/wgephemeralpeer-server).
 
 ## Installation instructions
 
 1. Download the appropriate release of `wgephemeralpeer-upgrade-tunnel` tool from
-   `https://github.com/mullvad/wgephemeralpeer/releases`. Alternatively, to
+   `https://github.com/popsUlfr/wgephemeralpeer/releases`. Alternatively, to
    build from source, see the following section.
-2. Go to `https://mullvad.net/en/account/wireguard-config` and download a
-   WireGuard configuration file.
+2. Prepare a WireGuard configuration file for your own server, using
+   [wgephemeralpeer-server](https://github.com/popsUlfr/wgephemeralpeer-server)
+   as the server counterpart.
 3. Open the configuration file and locate the `[Interface]` section. Add
-   `PostUp = wgephemeralpeer-upgrade-tunnel -wg-interface %i` at the end of the
-   section.
+   `PostUp = wgephemeralpeer-upgrade-tunnel -wg-interface %i -api-address <server tunnel address>:1337`
+   at the end of the section.
+
+When using Mullvad, the default API address (`10.64.0.1:1337`) works and
+`-api-address` can be omitted.
 
 Your configuration file should now look something like this:
 
 ```
 [Interface]
-# Device: Mellow Merlin
 PrivateKey = <redacted>
-Address = 10.64.37.199/32,fc00:bbbb:bbbb:bb01::1:25c6/128
-DNS = 10.64.0.1
-PostUp = wgephemeralpeer-upgrade-tunnel -wg-interface %i
+Address = 10.66.66.2/32,fd00::2/128
+DNS = 10.66.66.1
+PostUp = wgephemeralpeer-upgrade-tunnel -wg-interface %i -api-address 10.66.66.1:1337
 
 [Peer]
-PublicKey = 5JMPeO7gXIbR5CnUa/NPNK4L5GqUnreF0/Bozai4pl4=
+PublicKey = <server public key>
 AllowedIPs = 0.0.0.0/0,::0/0
-Endpoint = 185.213.154.66:51820
+Endpoint = <server endpoint>:51820
 ```
 
 You can now use `wg-quick` to start and stop your tunnel as usual by running
