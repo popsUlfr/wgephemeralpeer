@@ -1,0 +1,52 @@
+name: Personal Release
+
+on:
+  push:
+    tags:
+      - 'v*\+personal*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag for the draft release (e.g. v1.0.7+personal.0.0.0-test)'
+        required: true
+        default: 'v1.0.7+personal.0.0.0-test'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+      - name: Tag dispatch build
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TAG: ${{ inputs.tag }}
+        run: git tag -f "$TAG" HEAD
+      - name: Build release
+        run: make release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-zips
+          path: wgephemeralpeer-upgrade-tunnel_*.zip
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-zips
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          draft: ${{ github.event_name == 'workflow_dispatch' }}
+          generate_release_notes: true
