@@ -106,6 +106,10 @@ release-linux-armv6:
 release-linux-armv7:
 	$(MAKE) GOOS=linux GOARCH=arm GOARM=7 build
 
+.PHONY: release-android-arm64
+release-android-arm64:
+	$(MAKE) GOOS=android GOARCH=arm64 build
+
 .PHONY: release-windows-amd64
 release-windows-amd64:
 	$(MAKE) GOOS=windows GOARCH=amd64 EXT=.exe build
@@ -124,5 +128,6 @@ release: \
 	release-linux-armv5 \
 	release-linux-armv6 \
 	release-linux-armv7 \
+	release-android-arm64 \
 	release-windows-amd64 \
 	release-windows-arm64
